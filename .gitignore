@@ -1,0 +1,7 @@
+node_modules/
+data/db.json
+data/db.backup.json
+data/db.json.tmp
+data/secret.txt
+.DS_Store
+*.log
