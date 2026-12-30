@@ -55,7 +55,7 @@ app.use(
     credentials: false,
   })
 );
-app.use(express.json({ limit: "200kb" }));
+app.use(express.json({ limit: "350kb" }));
 app.use(express.static(path.join(__dirname, "public"), { maxAge: 0, etag: true, index: false }));
 
 function clientIp(req) {
@@ -130,6 +130,22 @@ function publicUser(user) {
   if (!user) return null;
   const { passwordHash, ...safe } = user;
   return safe;
+}
+
+function cleanPhoto(value) {
+  if (value == null || value === "") return "";
+  const photo = String(value);
+  if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(photo)) {
+    const err = new Error("Upload a JPG, PNG, or WEBP photo.");
+    err.status = 400;
+    throw err;
+  }
+  if (photo.length > 220000) {
+    const err = new Error("Photo is too large. Use a smaller image.");
+    err.status = 400;
+    throw err;
+  }
+  return photo;
 }
 
 function sign(user) {
@@ -895,8 +911,14 @@ app.post("/api/admin/employees", auth, adminOnly, (req, res) => {
       deductions: 0,
     },
     status: "active",
+    photo: "",
     createdAt: new Date().toISOString(),
   };
+  try {
+    user.photo = cleanPhoto(req.body?.photo);
+  } catch (err) {
+    return res.status(err.status || 400).json({ error: err.message });
+  }
   data.users.push(user);
   db.write(data);
   res.json({ employee: publicUser(user) });
@@ -924,6 +946,13 @@ app.put("/api/admin/employees/:id", auth, adminOnly, (req, res) => {
       return res.status(400).json({ error: "Password must be at least 8 characters and include a letter and a number." });
     }
     user.passwordHash = bcrypt.hashSync(String(req.body.password), 12);
+  }
+  if (req.body.photo !== undefined) {
+    try {
+      user.photo = cleanPhoto(req.body.photo);
+    } catch (err) {
+      return res.status(err.status || 400).json({ error: err.message });
+    }
   }
   db.write(data);
   res.json({ employee: publicUser(user) });
@@ -1265,8 +1294,8 @@ app.use((err, req, res, next) => {
 });
 
 db.read();
-const server = app.listen(PORT, () => {
-  console.log(`OnSite running at http://localhost:${PORT}`);
+const server = app.listen(PORT, "0.0.0.0", () => {
+  console.log(`OnSite running on port ${PORT}`);
 });
 
 function shutdown() {

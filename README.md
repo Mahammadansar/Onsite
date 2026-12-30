@@ -19,6 +19,20 @@ npm start
 
 Open [http://localhost:3000](http://localhost:3000)
 
+## Render demo
+
+This is enough for a demo. Use the Free plan.
+
+1. Open [Render](https://dashboard.render.com) and click **New > Web Service**.
+2. Connect GitHub and select `Mahammadansar/Onsite`.
+3. Use branch `main`, runtime **Node**, build command `npm install`, start command `npm start`.
+4. Choose the **Free** plan.
+5. Set Health Check Path to `/api/health`.
+6. Add environment variable `JWT_SECRET` with a long random value.
+7. Deploy, then open the `onrender.com` URL.
+
+The free service sleeps after 15 minutes of no traffic, and the next visit can take about a minute. Demo data resets when the service restarts or redeploys. After the first admin login, open **Locations & QR** and save the office GPS before testing a punch.
+
 ## Demo accounts
 
 | Role | Email | Password |

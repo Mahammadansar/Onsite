@@ -36,6 +36,37 @@ function esc(value) {
     .replace(/'/g, "&#39;");
 }
 
+const ICONS = {
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a3 3 0 0 1 0 5.75"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  pin: '<path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  wallet: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.3.6.9 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  scan: '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
+  history: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>',
+  user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+  logout: '<path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+  camera: '<path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  stop: '<rect x="7" y="7" width="10" height="10" rx="1.5"/>',
+  sync: '<path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  shield: '<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/>',
+  clock: '<circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/>',
+  alert: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/>',
+  login: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  phone: '<path d="M7 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L17 13l4 1.5V18a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  badge: '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="12" cy="11" r="2.2"/><path d="M8 16c.8-1.4 2.2-2 4-2s3.2.6 4 2"/>',
+  save: '<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v6h8"/><path d="M8 20v-6h8v6"/>',
+};
+
+function icon(name, size = 18) {
+  return `<svg class="icon" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ""}</svg>`;
+}
+
 async function api(path, options = {}) {
   const { keepSession, ...fetchOptions } = options;
   const headers = { "Content-Type": "application/json", ...(fetchOptions.headers || {}) };
@@ -249,6 +280,50 @@ function initials(name = "") {
     .toUpperCase();
 }
 
+function avatarTone(name = "") {
+  const tones = ["#15803d", "#0f766e", "#1d4ed8", "#b45309", "#7c3aed", "#be123c"];
+  const sum = [...String(name)].reduce((total, ch) => total + ch.charCodeAt(0), 0);
+  return tones[sum % tones.length];
+}
+
+function personAvatar(person, size = "md") {
+  const name = person?.name || "Employee";
+  if (person?.photo) {
+    return `<span class="person-avatar ${size}"><img src="${esc(person.photo)}" alt="${esc(name)}" /></span>`;
+  }
+  return `<span class="person-avatar ${size}" style="background:${avatarTone(name)}">${esc(initials(name) || "E")}</span>`;
+}
+
+function readPhotoFile(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) return resolve("");
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+      reject(new Error("Upload a JPG, PNG, or WEBP photo."));
+      return;
+    }
+    const image = new Image();
+    const url = URL.createObjectURL(file);
+    image.onload = () => {
+      const size = 240;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      const scale = Math.max(size / image.width, size / image.height);
+      const width = image.width * scale;
+      const height = image.height * scale;
+      ctx.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL("image/jpeg", 0.84));
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Could not read that photo."));
+    };
+    image.src = url;
+  });
+}
+
 function money(value, currency = "AED") {
   return `${currency} ${Number(value || 0).toLocaleString()}`;
 }
@@ -303,10 +378,36 @@ function render() {
   return renderEmployee();
 }
 
+function signinQrMarkup() {
+  const rows = [
+    "1111111010111",
+    "1000001010001",
+    "1011101010111",
+    "1011101001001",
+    "1011101011101",
+    "1000001000101",
+    "1111111010111",
+    "0000000000000",
+    "1101011101010",
+    "0010110010111",
+    "1110001111010",
+    "0101110100101",
+    "1010101110111",
+  ];
+  return rows
+    .map((row, y) =>
+      [...row]
+        .map((bit, x) => `<i class="${bit === "1" ? "on" : ""}" style="--d:${(x + y) * 45}ms"></i>`)
+        .join("")
+    )
+    .join("");
+}
+
 function renderLogin() {
   app.innerHTML = `
     <section class="login-shell">
       <div class="login-brand">
+        <div class="login-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="brand-lockup">
           <img src="/assets/logo.png" alt="WebGraphz logo" />
           <div>
@@ -318,9 +419,9 @@ function renderLogin() {
           <h1>OnSite knows where you are.</h1>
           <p>Scan a location QR, confirm GPS, and mark check-in or check-out. Admins see every employee, every day, and every salary slip in one place.</p>
           <div class="login-points">
-            <div><i class="dot"></i> QR linked to a real office location</div>
-            <div><i class="dot"></i> Day, week, and month history</div>
-            <div><i class="dot"></i> Admin dashboard and salary control</div>
+            <div><span class="point-icon">${icon("scan")}</span> QR linked to a real office location</div>
+            <div><span class="point-icon">${icon("history")}</span> Day, week, and month history</div>
+            <div><span class="point-icon">${icon("grid")}</span> Admin dashboard and salary control</div>
           </div>
         </div>
         <div class="built-by">Built by WebGraphz</div>
@@ -331,19 +432,35 @@ function renderLogin() {
           <div class="sub">Sign in to continue to OnSite.</div>
           <div class="field">
             <label>Email</label>
-            <input name="email" type="email" required placeholder="admin@webgraphz.com" />
+            <div class="input-icon">${icon("user", 16)}<input name="email" type="email" required placeholder="admin@webgraphz.com" /></div>
           </div>
           <div class="field">
             <label>Password</label>
-            <input name="password" type="password" required placeholder="••••••••" />
+            <div class="input-icon">${icon("shield", 16)}<input name="password" type="password" required placeholder="••••••••" /></div>
           </div>
-          <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+          <button class="btn btn-primary btn-block" id="loginBtn" type="submit">${icon("login")} Sign in</button>
           <div class="demo-box">
             <strong>Demo accounts</strong>
             <div>Use the buttons below to fill a demo login.</div>
             <div class="role-pills">
-              <button type="button" data-fill="admin">Use admin</button>
-              <button type="button" data-fill="employee">Use employee</button>
+              <button type="button" data-fill="admin">${icon("shield", 14)} Use admin</button>
+              <button type="button" data-fill="employee">${icon("user", 14)} Use employee</button>
+            </div>
+          </div>
+          <div class="signin-scan" id="signinScan" hidden>
+            <div class="signin-grid" aria-hidden="true"></div>
+            <div class="signin-stage">
+              <span class="signin-orbit" aria-hidden="true"></span>
+              <span class="signin-orbit inner" aria-hidden="true"></span>
+              <div class="signin-reticle">
+                <i></i><i></i><i></i><i></i>
+                <div class="signin-qr">${signinQrMarkup()}</div>
+                <span class="signin-beam"></span>
+              </div>
+            </div>
+            <div class="signin-readout" role="status" aria-live="polite">
+              <strong id="signinLabel">Scanning credentials</strong>
+              <span id="signinMeta">ONSITE · IDENTITY CHECK</span>
             </div>
           </div>
         </form>
@@ -367,39 +484,75 @@ function renderLogin() {
   document.getElementById("loginForm").onsubmit = async (e) => {
     e.preventDefault();
     const form = e.target;
+    const btn = document.getElementById("loginBtn");
+    const scan = document.getElementById("signinScan");
+    const label = document.getElementById("signinLabel");
+    const meta = document.getElementById("signinMeta");
+    if (form.dataset.busy === "1") return;
+    form.dataset.busy = "1";
+    form.classList.add("is-signing");
+    btn.disabled = true;
+    scan.hidden = false;
+    const phrases = ["Scanning credentials", "Matching identity", "Opening OnSite"];
+    let step = 0;
+    label.textContent = phrases[0];
+    meta.textContent = "ONSITE · IDENTITY CHECK";
+    const started = Date.now();
+    const ticker = setInterval(() => {
+      step = (step + 1) % phrases.length;
+      label.textContent = phrases[step];
+    }, 700);
     try {
       const data = await api("/api/auth/login", {
         method: "POST",
         body: JSON.stringify({ email: form.email.value, password: form.password.value }),
       });
+      const remain = Math.max(0, 1400 - (Date.now() - started));
+      if (remain) await wait(remain);
+      clearInterval(ticker);
+      scan.classList.add("is-granted");
+      label.textContent = "Access granted";
+      meta.textContent = "ONSITE · WELCOME";
+      form.classList.add("is-success");
+      await wait(620);
+      document.querySelector(".login-shell")?.classList.add("is-leaving");
+      await wait(280);
       saveSession(data.token, data.user);
       state.page = data.user.role === "admin" ? "dashboard" : "scan";
       render();
     } catch (err) {
+      clearInterval(ticker);
+      form.dataset.busy = "0";
+      form.classList.remove("is-signing", "is-success");
+      form.classList.add("is-error");
+      scan.classList.remove("is-granted");
+      scan.hidden = true;
+      btn.disabled = false;
       toast(err.message, "error");
+      setTimeout(() => form.classList.remove("is-error"), 450);
     }
   };
 }
 
 function adminNav() {
   return [
-    ["dashboard", "Dashboard"],
-    ["employees", "Employees"],
-    ["attendance", "Attendance"],
-    ["approvals", "Approvals"],
-    ["locations", "Locations & QR"],
-    ["salary", "Salary"],
-    ["settings", "Settings"],
+    ["dashboard", "Dashboard", "grid"],
+    ["employees", "Employees", "users"],
+    ["attendance", "Attendance", "calendar"],
+    ["approvals", "Approvals", "check"],
+    ["locations", "Locations & QR", "pin"],
+    ["salary", "Salary", "wallet"],
+    ["settings", "Settings", "settings"],
   ];
 }
 
 function employeeNav() {
   return [
-    ["scan", "Scan QR"],
-    ["history", "History"],
-    ["regularize", "Regularize"],
-    ["salary", "Salary"],
-    ["profile", "Profile"],
+    ["scan", "Scan QR", "scan"],
+    ["history", "History", "history"],
+    ["regularize", "Regularize", "edit"],
+    ["salary", "Salary", "wallet"],
+    ["profile", "Profile", "user"],
   ];
 }
 
@@ -409,11 +562,61 @@ function clockLabel(value) {
   return timeLabel(value);
 }
 
+function greeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
+}
+
+function loadingCard() {
+  return `<div class="card skeleton-card"><div class="skeleton lg"></div><div class="skeleton"></div><div class="skeleton"></div></div>`;
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, prefersReducedMotion() ? 0 : ms));
+}
+
+function animateCounts(root = document) {
+  root.querySelectorAll("[data-count]").forEach((el) => {
+    const target = Number(el.dataset.count) || 0;
+    if (prefersReducedMotion()) {
+      el.textContent = String(target);
+      return;
+    }
+    const start = performance.now();
+    const duration = 720;
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      el.textContent = String(Math.round(target * (1 - (1 - t) ** 3)));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+function setScannerMode(mode) {
+  const stage = document.getElementById("scannerStage");
+  if (stage) stage.dataset.mode = mode;
+  document.querySelectorAll(".scan-step").forEach((step) => {
+    const order = ["camera", "gps", "punch"];
+    const current = mode === "scanning" ? "camera" : mode === "checking" ? "gps" : mode === "done" ? "punch" : "";
+    const index = order.indexOf(step.dataset.step);
+    const currentIndex = order.indexOf(current);
+    step.classList.toggle("active", step.dataset.step === current);
+    step.classList.toggle("done", currentIndex > index);
+  });
+}
+
 function shell(title, subtitle, nav, content) {
   const items = nav
     .map(
-      ([id, label]) =>
-        `<button class="${state.page === id ? "active" : ""}" data-page="${id}">${label}</button>`
+      ([id, label, iconName]) =>
+        `<button class="${state.page === id ? "active" : ""}" data-page="${id}">${icon(iconName)}<span>${label}</span></button>`
     )
     .join("");
   app.innerHTML = `
@@ -430,7 +633,7 @@ function shell(title, subtitle, nav, content) {
         <div class="side-user">
           <strong>${esc(state.user.name)}</strong>
           <div><small>${esc(state.user.role)} · ${esc(state.user.employeeId)}</small></div>
-          <button class="btn btn-ghost" style="margin-top:12px;width:100%" id="logoutBtn">Sign out</button>
+          <button class="btn btn-ghost" style="margin-top:12px;width:100%" id="logoutBtn">${icon("logout", 16)} Sign out</button>
         </div>
       </aside>
       <main class="main">
@@ -442,7 +645,7 @@ function shell(title, subtitle, nav, content) {
             <img src="/assets/logo.png" alt="WebGraphz" />
             <strong>OnSite</strong>
           </div>
-          <button class="btn btn-line mobile-logout" id="mobileLogoutBtn" type="button">Sign out</button>
+          <button class="btn btn-line mobile-logout" id="mobileLogoutBtn" type="button">${icon("logout", 16)} Sign out</button>
         </header>
         <div class="topbar">
           <div>
@@ -453,6 +656,7 @@ function shell(title, subtitle, nav, content) {
             ${
               state.user.role === "admin"
                 ? `<div class="global-search">
+                    <span class="search-icon">${icon("search", 16)}</span>
                     <input id="globalSearch" type="search" placeholder="Search employees, attendance, salary..." value="${esc(state.globalQ || "")}" autocomplete="off" />
                     <div id="searchResults" class="search-results" hidden></div>
                   </div>`
@@ -484,7 +688,7 @@ function shell(title, subtitle, nav, content) {
         <div class="side-user">
           <strong>${esc(state.user.name)}</strong>
           <div><small>${esc(state.user.role)} · ${esc(state.user.employeeId)}</small></div>
-          <button class="btn btn-ghost" style="margin-top:12px;width:100%" id="drawerLogoutBtn">Sign out</button>
+          <button class="btn btn-ghost" style="margin-top:12px;width:100%" id="drawerLogoutBtn">${icon("logout", 16)} Sign out</button>
         </div>
       </aside>
     </div>
@@ -647,7 +851,7 @@ async function renderAdmin() {
     settings: ["Settings", "Work hours, grace time, and currency"],
   };
   const [title, subtitle] = titles[state.page] || titles.dashboard;
-  shell(title, subtitle, adminNav(), `<div class="card">Loading...</div>`);
+  shell(title, subtitle, adminNav(), loadingCard());
   try {
     if (state.page === "dashboard") await adminDashboard();
     if (state.page === "employees") await adminEmployees();
@@ -678,6 +882,8 @@ function enhanceTables(root = document) {
 async function adminDashboard() {
   const data = await api("/api/admin/dashboard");
   const max = Math.max(1, ...data.weekDays.map((d) => d.present));
+  const marked = Math.max(0, data.stats.employees - data.stats.absentToday);
+  const rate = data.stats.employees ? Math.round((marked / data.stats.employees) * 100) : 0;
   document.getElementById("view").innerHTML = `
     ${data.locationsReady ? "" : `<div class="notice">Set the office GPS in Locations & QR before employees can mark attendance.</div>`}
     ${
@@ -687,29 +893,43 @@ async function adminDashboard() {
           } waiting for approval. Open Approvals to review.</div>`
         : ""
     }
+    <section class="dash-hero reveal">
+      <div>
+        <div class="live-chip"><span class="pulse"></span> Live attendance</div>
+        <h2>${greeting()}</h2>
+        <p>${esc(state.user.name)} · ${marked} of ${data.stats.employees} employees marked today · ${data.stats.checkedIn} still checked in</p>
+      </div>
+      <div class="rate-ring" style="--p:${rate}">
+        <div>
+          <strong data-count="${rate}">${rate}</strong>
+          <span>percent in</span>
+        </div>
+      </div>
+    </section>
     <div class="grid stats">
-      <div class="card stat"><div class="label">Employees</div><div class="value">${data.stats.employees}</div><div class="hint">Active staff</div></div>
-      <div class="card stat"><div class="label">Present today</div><div class="value">${data.stats.presentToday}</div><div class="hint">${data.stats.lateToday} late</div></div>
-      <div class="card stat"><div class="label">Absent today</div><div class="value">${data.stats.absentToday}</div><div class="hint">${data.stats.checkedIn} still checked in</div></div>
-      <div class="card stat"><div class="label">Locations</div><div class="value">${data.stats.locations}</div><div class="hint">${data.stats.unpaidSalaries} unpaid slips</div></div>
+      <div class="card stat reveal" style="--d:0.05s"><div class="stat-top"><div class="label">Employees</div><span class="stat-icon">${icon("users")}</span></div><div class="value" data-count="${data.stats.employees}">${data.stats.employees}</div><div class="hint">Active staff</div></div>
+      <div class="card stat reveal" style="--d:0.1s"><div class="stat-top"><div class="label">Present today</div><span class="stat-icon">${icon("check")}</span></div><div class="value" data-count="${data.stats.presentToday}">${data.stats.presentToday}</div><div class="hint">${data.stats.lateToday} late</div></div>
+      <div class="card stat reveal" style="--d:0.15s"><div class="stat-top"><div class="label">Absent today</div><span class="stat-icon">${icon("alert")}</span></div><div class="value" data-count="${data.stats.absentToday}">${data.stats.absentToday}</div><div class="hint">${data.stats.checkedIn} still checked in</div></div>
+      <div class="card stat reveal" style="--d:0.2s"><div class="stat-top"><div class="label">Locations</div><span class="stat-icon">${icon("pin")}</span></div><div class="value" data-count="${data.stats.locations}">${data.stats.locations}</div><div class="hint">${data.stats.unpaidSalaries} unpaid slips</div></div>
     </div>
     <div class="grid two" style="margin-top:16px">
-      <div class="card">
+      <div class="card reveal" style="--d:0.18s">
         <div class="section-head"><h3>Today’s attendance</h3></div>
         <div class="table-wrap">${attendanceTable(data.today, true)}</div>
       </div>
-      <div class="card">
+      <div class="card reveal" style="--d:0.24s">
         <div class="section-head"><h3>This week</h3></div>
         <div class="bars">
           ${data.weekDays
             .map(
-              (d) => `<div class="bar"><span style="height:${Math.max(8, (d.present / max) * 120)}px"></span><small>${d.label}</small></div>`
+              (d, index) => `<div class="bar"><span style="--h:${Math.max(8, (d.present / max) * 120)}px;animation-delay:${index * 0.06}s"></span><small>${d.label}</small></div>`
             )
             .join("")}
         </div>
       </div>
     </div>
   `;
+  animateCounts(document.getElementById("view"));
 }
 
 function attendanceTable(records, withEmployee) {
@@ -778,7 +998,7 @@ async function adminEmployees() {
           ${employees
             .map(
               (e) => `<tr>
-                <td><strong>${esc(e.name)}</strong><div class="muted">${esc(e.email)} · ${esc(e.employeeId)}</div></td>
+                <td><div class="person-cell">${personAvatar(e)}<div><strong>${esc(e.name)}</strong><div class="muted">${esc(e.email)} · ${esc(e.employeeId)}</div></div></div></td>
                 <td>${esc(e.department)}</td>
                 <td>${esc(e.designation)}</td>
                 <td class="money">${esc(money(e.salary.basic + e.salary.allowances))}</td>
@@ -832,6 +1052,15 @@ function employeeModal(employee) {
   wrap.innerHTML = `
     <form class="modal" id="empForm">
       <h3>${employee ? "Edit employee" : "Add employee"}</h3>
+      <div class="photo-picker">
+        <div id="photoPreview">${personAvatar(employee || { name: "New Employee" }, "lg")}</div>
+        <div>
+          <label class="btn btn-line" for="empPhoto">${icon("camera", 16)} Upload DP</label>
+          <input id="empPhoto" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+          <button class="btn btn-line" type="button" id="clearPhoto">Remove</button>
+          <div class="muted">JPG, PNG, or WEBP. A square photo works best.</div>
+        </div>
+      </div>
       <div class="form-grid">
         <div class="field"><label>Name</label><input name="name" required value="${esc(employee?.name || "")}" /></div>
         <div class="field"><label>Email</label><input name="email" type="email" required value="${esc(employee?.email || "")}" /></div>
@@ -857,9 +1086,26 @@ function employeeModal(employee) {
   `;
   document.body.appendChild(wrap);
   wrap.querySelector("#closeModal").onclick = () => wrap.remove();
+  let photo = employee?.photo || "";
+  const preview = wrap.querySelector("#photoPreview");
+  const photoInput = wrap.querySelector("#empPhoto");
+  photoInput.onchange = async () => {
+    try {
+      photo = await readPhotoFile(photoInput.files[0]);
+      preview.innerHTML = personAvatar({ name: wrap.querySelector("[name=name]").value || employee?.name || "Employee", photo }, "lg");
+    } catch (err) {
+      toast(err.message, "error");
+    }
+  };
+  wrap.querySelector("#clearPhoto").onclick = () => {
+    photo = "";
+    photoInput.value = "";
+    preview.innerHTML = personAvatar({ name: wrap.querySelector("[name=name]").value || employee?.name || "Employee" }, "lg");
+  };
   wrap.querySelector("#empForm").onsubmit = async (e) => {
     e.preventDefault();
     const fd = Object.fromEntries(new FormData(e.target).entries());
+    fd.photo = photo;
     try {
       if (employee) {
         await api(`/api/admin/employees/${employee.id}`, { method: "PUT", body: JSON.stringify(fd) });
@@ -1011,7 +1257,7 @@ async function adminLocations() {
         </div>
         ${locations
           .map(
-            (l) => `<div class="card" style="box-shadow:none;margin-bottom:10px;cursor:pointer" data-loc="${esc(l.id)}">
+            (l) => `<div class="card loc-card${l.id === selected?.id ? " selected" : ""}" style="box-shadow:none;margin-bottom:10px" data-loc="${esc(l.id)}">
               <strong>${esc(l.name)}</strong>
               <div class="muted">${esc(l.address || "No address")} · radius ${esc(l.radiusMeters)}m</div>
               <div style="margin-top:8px">${l.configured ? badge("active") : badge("pending")} ${l.configured ? "GPS ready" : "GPS not set"}</div>
@@ -1023,7 +1269,7 @@ async function adminLocations() {
         ${
           selected
             ? `<div class="section-head"><h3>${esc(selected.name)}</h3></div>
-               <div class="qr-box">${qr ? `<img src="${esc(qr.image)}" alt="Attendance QR" />` : ""}</div>
+               <div class="qr-box">${qr ? `<div class="qr-frame"><img src="${esc(qr.image)}" alt="Attendance QR" /></div>` : ""}</div>
                <p class="muted">Employees must scan this QR while inside ${esc(selected.radiusMeters)} meters of the saved GPS point.</p>
                <div class="toolbar">
                  <button class="btn btn-primary" id="useGps">Use my current location</button>
@@ -1335,7 +1581,7 @@ async function renderEmployee() {
     profile: ["Profile", "Your details and account security"],
   };
   const [title, subtitle] = titles[state.page] || titles.scan;
-  shell(title, subtitle, employeeNav(), `<div class="card">Loading...</div>`);
+  shell(title, subtitle, employeeNav(), loadingCard());
   try {
     if (state.page === "scan") await employeeScan();
     if (state.page === "history") await employeeHistory();
@@ -1362,8 +1608,11 @@ async function employeeScan() {
   const pending = readOfflinePunches();
   document.getElementById("view").innerHTML = `
     <div class="grid scan-layout">
-      <div class="card">
-        <div class="section-head"><h3>QR scanner</h3></div>
+      <div class="card reveal">
+        <div class="section-head">
+          <h3 class="title-with-icon">${icon("scan")} QR scanner</h3>
+          <span class="soft-chip">${icon("pin", 14)} GPS locked</span>
+        </div>
         ${
           offlineMode || pending.length
             ? `<div class="notice">${
@@ -1373,23 +1622,42 @@ async function employeeScan() {
               }</div>`
             : ""
         }
-        <div id="reader"></div>
-        <div class="toolbar" style="margin-top:14px">
-          <button class="btn btn-primary" id="startScan">Start camera</button>
-          <button class="btn btn-line" id="stopScan">Stop</button>
-          ${pending.length ? `<button class="btn btn-line" id="syncPunches" type="button">Sync now</button>` : ""}
+        <div class="scanner-stage" id="scannerStage" data-mode="idle">
+          <div id="reader"></div>
+          <div class="scanner-idle">
+            <div class="scan-reticle"><i></i><i></i><i></i><i></i><span class="scan-line"></span></div>
+            <p class="scanner-caption">${icon("scan", 16)} Align the office QR in the frame</p>
+          </div>
+          <div class="scanner-overlay">
+            <div class="scan-reticle"><i></i><i></i><i></i><i></i><span class="scan-line"></span></div>
+            <p class="scanner-caption scanning-caption">${icon("camera", 16)} Scanning for the office QR</p>
+          </div>
+        </div>
+        <div class="toolbar scan-actions">
+          <button class="btn btn-primary" id="startScan">${icon("camera")} Start camera</button>
+          <button class="btn btn-line" id="stopScan">${icon("stop")} Stop</button>
+          ${pending.length ? `<button class="btn btn-line" id="syncPunches" type="button">${icon("sync")} Sync now</button>` : ""}
         </div>
       </div>
-      <div class="card scan-status">
-        <div><span class="pulse"></span><strong>Location locked attendance</strong></div>
-        <p class="muted">The system reads your GPS after the scan. Check-in is accepted only if you are inside the radius of the location linked to that QR. If the network is down, the punch is stored offline with the original time.</p>
-        <div class="card" style="box-shadow:none">
-          <div class="muted">Today</div>
-          <h3 style="margin:6px 0">${record ? attendanceBadges(record) : pending.length ? "Saved offline" : "Not marked"}</h3>
-          <div>Check-in: ${esc(timeLabel(record?.checkIn || pending[0]?.punchedAt))}</div>
-          <div>Check-out: ${esc(timeLabel(record?.checkOut || pending[1]?.punchedAt))}</div>
+      <div class="card scan-status reveal" style="--d:0.08s">
+        <div class="scan-status-head"><span class="pulse"></span><strong>Location locked attendance</strong></div>
+        <p class="scan-hint">${icon("pin", 15)} Scan the office QR while you are inside this location.</p>
+        <div class="scan-steps">
+          <div class="scan-step" data-step="camera"><b>${icon("camera", 14)}</b><span>Camera ready</span></div>
+          <div class="scan-step" data-step="gps"><b>${icon("pin", 14)}</b><span>Confirm GPS</span></div>
+          <div class="scan-step" data-step="punch"><b>${icon("check", 14)}</b><span>Mark attendance</span></div>
         </div>
-        <div id="scanResult" class="muted">Waiting for a scan.</div>
+        <div class="today-panel">
+          <div class="today-panel-head">
+            <div class="muted">Today</div>
+            <h3>${record ? attendanceBadges(record) : pending.length ? "Saved offline" : "Not marked"}</h3>
+          </div>
+          <div class="today-times">
+            <div><span>${icon("clock", 14)} Check-in</span><strong>${esc(timeLabel(record?.checkIn || pending[0]?.punchedAt))}</strong></div>
+            <div><span>${icon("clock", 14)} Check-out</span><strong>${esc(timeLabel(record?.checkOut || pending[1]?.punchedAt))}</strong></div>
+          </div>
+        </div>
+        <div id="scanResult" class="scan-result">${icon("scan", 15)} Waiting for a scan.</div>
       </div>
     </div>
   `;
@@ -1414,6 +1682,7 @@ async function startScanner() {
   }
   state.scanner = new Html5Qrcode("reader");
   state.scanning = true;
+  setScannerMode("scanning");
   try {
     await state.scanner.start(
       { facingMode: "environment" },
@@ -1423,6 +1692,7 @@ async function startScanner() {
     );
   } catch (err) {
     state.scanning = false;
+    setScannerMode("idle");
     toast("Camera permission is required to scan the QR.", "error");
   }
 }
@@ -1430,8 +1700,9 @@ async function startScanner() {
 async function onScanSuccess(decoded) {
   if (!state.scanning) return;
   stopScanner();
+  setScannerMode("checking");
   const result = document.getElementById("scanResult");
-  if (result) result.textContent = "QR detected. Checking your location...";
+  if (result) result.innerHTML = `${icon("pin", 15)} QR detected. Checking your location...`;
   try {
     const pos = await getLocation();
     const punchedAt = new Date().toISOString();
@@ -1441,7 +1712,7 @@ async function onScanSuccess(decoded) {
         body: JSON.stringify({ qrPayload: decoded, lat: pos.lat, lng: pos.lng, accuracy: pos.accuracy }),
       });
       toast(data.message);
-      if (result) result.textContent = `${data.message} ${data.location.name} · ${data.distance}m from pin.`;
+      if (result) result.innerHTML = `${icon("check", 15)} ${esc(data.message)} ${esc(data.location.name)} · ${esc(data.distance)}m from pin.`;
     } catch (err) {
       if (!isNetworkError(err)) throw err;
       queueOfflinePunch({
@@ -1453,12 +1724,14 @@ async function onScanSuccess(decoded) {
         punchedAt,
       });
       toast("Network issue. Punch saved offline and will sync automatically.");
-      if (result) result.textContent = "Punch saved offline. It will sync when the network returns.";
+      if (result) result.innerHTML = `${icon("sync", 15)} Punch saved offline. It will sync when the network returns.`;
     }
+    setScannerMode("done");
     employeeScan();
   } catch (err) {
     toast(err.message, "error");
-    if (result) result.textContent = err.message;
+    if (result) result.innerHTML = `${icon("alert", 15)} ${esc(err.message)}`;
+    setScannerMode("idle");
   }
 }
 
@@ -1467,6 +1740,8 @@ function stopScanner() {
     state.scanner.stop().catch(() => {});
   }
   state.scanning = false;
+  const stage = document.getElementById("scannerStage");
+  if (stage && stage.dataset.mode === "scanning") setScannerMode("idle");
 }
 
 async function employeeHistory() {
@@ -1611,32 +1886,47 @@ async function employeeSalary() {
 async function employeeProfile() {
   const user = state.user;
   document.getElementById("view").innerHTML = `
-    <div class="grid two">
-      <div class="card">
+    <div class="grid two profile-layout">
+      <div class="card reveal">
         <div class="profile-hero">
-          <div class="avatar">${esc(initials(user.name))}</div>
+          ${personAvatar(user, "lg")}
           <div>
-            <h3 style="margin:0">${esc(user.name)}</h3>
+            <h3>${esc(user.name)}</h3>
             <div class="muted">${esc(user.designation)} · ${esc(user.department)}</div>
           </div>
+          <span class="soft-chip">${icon("user", 14)} ${esc(user.role)}</span>
         </div>
-        <div style="margin-top:18px" class="muted">
-          <div>Employee ID: ${esc(user.employeeId)}</div>
-          <div>Email: ${esc(user.email)}</div>
-          <div>Joined: ${esc(user.joinDate)}</div>
+        <div class="profile-meta">
+          <div>${icon("badge", 16)}<span>Employee ID</span><strong>${esc(user.employeeId)}</strong></div>
+          <div>${icon("mail", 16)}<span>Email</span><strong>${esc(user.email)}</strong></div>
+          <div>${icon("calendar", 16)}<span>Joined</span><strong>${esc(user.joinDate)}</strong></div>
         </div>
-        <form id="profileForm" style="margin-top:18px">
-          <div class="field"><label>Name</label><input name="name" value="${esc(user.name)}" /></div>
-          <div class="field"><label>Phone</label><input name="phone" value="${esc(user.phone || "")}" /></div>
-          <button class="btn btn-primary" type="submit">Save profile</button>
+        <form id="profileForm">
+          <div class="field">
+            <label>Name</label>
+            <div class="input-icon">${icon("user", 16)}<input name="name" value="${esc(user.name)}" /></div>
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <div class="input-icon">${icon("phone", 16)}<input name="phone" value="${esc(user.phone || "")}" /></div>
+          </div>
+          <button class="btn btn-primary" type="submit">${icon("save", 16)} Save profile</button>
         </form>
       </div>
-      <form class="card" id="passForm">
-        <h3>Change password</h3>
-        <div class="field"><label>Current password</label><input name="currentPassword" type="password" required /></div>
-        <div class="field"><label>New password</label><input name="newPassword" type="password" minlength="8" required /></div>
-        <div class="muted">Use at least 8 characters with a letter and a number.</div>
-        <button class="btn btn-dark" type="submit">Update password</button>
+      <form class="card reveal" id="passForm" style="--d:0.08s">
+        <div class="section-head">
+          <h3 class="title-with-icon">${icon("shield")} Change password</h3>
+        </div>
+        <div class="field">
+          <label>Current password</label>
+          <div class="input-icon">${icon("shield", 16)}<input name="currentPassword" type="password" required /></div>
+        </div>
+        <div class="field">
+          <label>New password</label>
+          <div class="input-icon">${icon("shield", 16)}<input name="newPassword" type="password" minlength="8" required /></div>
+        </div>
+        <p class="scan-hint">${icon("alert", 15)} Use at least 8 characters with a letter and a number.</p>
+        <button class="btn btn-dark" type="submit">${icon("check", 16)} Update password</button>
       </form>
     </div>
   `;

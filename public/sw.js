@@ -1,5 +1,5 @@
-const CACHE = "onsite-shell-v9";
-const SHELL = ["/", "/index.html", "/css/app.css?v=9", "/js/app.js?v=9", "/assets/logo.png"];
+const CACHE = "onsite-shell-v18";
+const SHELL = ["/", "/index.html", "/css/app.css?v=18", "/js/app.js?v=18", "/assets/logo.png"];
 const SCANNER = "https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js";
 
 self.addEventListener("install", (event) => {
